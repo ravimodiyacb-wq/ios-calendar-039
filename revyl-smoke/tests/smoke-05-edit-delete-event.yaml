@@ -1,0 +1,29 @@
+# Covers TC_NEV_016, TC_EVD_008
+test:
+  metadata:
+    name: smoke-05-edit-delete-event
+    platform: ios
+    tags:
+      - smoke
+      - events
+  build:
+    name: cbxios039-calendar ios
+  blocks:
+    - type: module_import
+      module: calendar-onboarding-to-home
+    - type: instructions
+      step_description: "Tap the + button, type 'Smoke edit me' as the title and tap Save."
+    - type: validation
+      step_description: "The event details screen shows 'Smoke edit me'."
+    - type: instructions
+      step_description: "Tap the edit (pencil) icon, change the title to 'Smoke edited', and tap Save."
+    - type: validation
+      step_description: "The event details screen shows the title 'Smoke edited'."
+    - type: instructions
+      step_description: "Tap the delete (trash) icon."
+    - type: validation
+      step_description: "A 'Delete event?' dialog says the event will be removed from your calendar, with Cancel and Delete buttons."
+    - type: instructions
+      step_description: "Tap Delete."
+    - type: validation
+      step_description: "The Calendar home screen is shown and 'Smoke edited' no longer appears on today's date."

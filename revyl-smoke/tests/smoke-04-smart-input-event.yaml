@@ -1,0 +1,23 @@
+# Covers TC_SMI_001, TC_EVD_001
+test:
+  metadata:
+    name: smoke-04-smart-input-event
+    platform: ios
+    tags:
+      - smoke
+      - events
+  build:
+    name: cbxios039-calendar ios
+  blocks:
+    - type: module_import
+      module: calendar-onboarding-to-home
+    - type: instructions
+      step_description: "Tap the + button and type 'Lunch with Priya Friday 1 pm at Cafe Mocha' as the title."
+    - type: validation
+      step_description: "Under the title, chips show a Friday date, '1:00 PM' and 'Cafe Mocha'; Starts shows Friday at 1:00 PM, Ends shows 2:00 PM, and Location shows Cafe Mocha."
+    - type: validation
+      step_description: "The hint 'Filled from your title. Tap any row to change it.' is visible."
+    - type: instructions
+      step_description: "Tap Save."
+    - type: validation
+      step_description: "The event details screen shows the title with a colour dot, the Friday date with 1:00 – 2:00 PM, and a Location row with Cafe Mocha, plus share, edit and delete icons at the top."

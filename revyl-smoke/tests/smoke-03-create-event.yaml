@@ -1,0 +1,39 @@
+# Covers TC_NEV_011, TC_NEV_004, TC_MON_013
+test:
+  metadata:
+    name: smoke-03-create-event
+    platform: ios
+    tags:
+      - smoke
+      - events
+  build:
+    name: cbxios039-calendar ios
+  variables:
+    event-title: Smoke design review
+  blocks:
+    - type: module_import
+      module: calendar-onboarding-to-home
+    - type: instructions
+      step_description: "Tap the + button, type 'Draft event' as the title, then tap the close (X) button at the top left."
+    - type: validation
+      step_description: "A 'Discard changes?' dialog is shown with Keep editing and Discard buttons."
+    - type: instructions
+      step_description: "Tap Discard."
+    - type: validation
+      step_description: "The Calendar home screen is shown and no event called 'Draft event' was added."
+    - type: instructions
+      step_description: "Tap the + button."
+    - type: validation
+      step_description: "The New event screen shows an 'Add title' field, Event selected, and rows for All day, Starts, Ends, Repeat, Remind me, Guests, Location and Calendar."
+    - type: instructions
+      step_description: "Type '{{event-title}}' as the title and tap Save."
+    - type: validation
+      step_description: "The event details screen shows the title '{{event-title}}' with its date and time."
+    - type: instructions
+      step_description: "Tap the back arrow to return to the home screen."
+    - type: validation
+      step_description: "The home screen shows '{{event-title}}' on today's date or in today's list."
+    - type: instructions
+      step_description: "Tap '{{event-title}}' on the home screen."
+    - type: validation
+      step_description: "The event details screen for '{{event-title}}' opens."

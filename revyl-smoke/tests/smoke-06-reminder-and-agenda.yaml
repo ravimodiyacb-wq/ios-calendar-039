@@ -1,0 +1,37 @@
+# Covers TC_AGN_013, TC_NRM_002, TC_AGN_004, TC_AGN_002
+test:
+  metadata:
+    name: smoke-06-reminder-and-agenda
+    platform: ios
+    tags:
+      - smoke
+      - reminders
+      - agenda
+  build:
+    name: cbxios039-calendar ios
+  blocks:
+    - type: module_import
+      module: calendar-onboarding-to-home
+    - type: instructions
+      step_description: "Tap Agenda in the bottom bar, then tap the Reminders filter."
+    - type: validation
+      step_description: "The empty state 'No reminders yet' is shown with the hint to tap + to add a reminder."
+    - type: instructions
+      step_description: "Tap the + button, switch the form to Reminder, type 'Smoke pay rent' as the title, set the time to one hour from now, and tap Save."
+    - type: if
+      condition: "The reminder details screen is visible"
+      then:
+        - type: instructions
+          step_description: "Tap the back arrow."
+    - type: instructions
+      step_description: "Open Agenda from the bottom bar and select the Reminders filter."
+    - type: validation
+      step_description: "The Reminders list shows 'Smoke pay rent' labelled Reminder with its time."
+    - type: instructions
+      step_description: "Tap the + button, keep Event selected, type 'Smoke agenda event' as the title and tap Save, then go back to Agenda and select the All filter."
+    - type: validation
+      step_description: "The All list shows both 'Smoke agenda event' (Event) and 'Smoke pay rent' (Reminder)."
+    - type: instructions
+      step_description: "Tap the Events filter."
+    - type: validation
+      step_description: "Only 'Smoke agenda event' is listed and 'Smoke pay rent' is not shown."

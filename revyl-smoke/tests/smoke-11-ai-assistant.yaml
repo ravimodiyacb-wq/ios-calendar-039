@@ -1,0 +1,25 @@
+# Covers TC_AIA_004, TC_AIA_005
+test:
+  metadata:
+    name: smoke-11-ai-assistant
+    platform: ios
+    tags:
+      - smoke
+      - ai
+  build:
+    name: cbxios039-calendar ios
+  blocks:
+    - type: module_import
+      module: calendar-onboarding-to-home
+    - type: instructions
+      step_description: "Tap the AI (sparkle) floating button."
+    - type: validation
+      step_description: "The AI Assistant screen shows 'Plan with AI' with suggestion chips and a message field."
+    - type: instructions
+      step_description: "Tap the suggestion 'Lunch with Priya on Friday at 1 pm'."
+    - type: validation
+      step_description: "The assistant replies with a draft card that says nothing is saved until you add it, shows a title, a Friday date with a 1:00 PM start, and has Add to calendar and Edit buttons."
+    - type: instructions
+      step_description: "Tap Add to calendar."
+    - type: validation
+      step_description: "The event details screen opens for the lunch with Priya on Friday at 1:00 PM."

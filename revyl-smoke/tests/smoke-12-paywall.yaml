@@ -1,0 +1,25 @@
+# Covers TC_SUB_023, TC_SUB_005 (no purchase is made)
+test:
+  metadata:
+    name: smoke-12-paywall
+    platform: ios
+    tags:
+      - smoke
+      - subscription
+  build:
+    name: cbxios039-calendar ios
+  blocks:
+    - type: module_import
+      module: calendar-onboarding-to-home
+    - type: instructions
+      step_description: "Tap the crown icon in the header."
+    - type: validation
+      step_description: "The Go Premium subscription screen opens with the Yearly plan selected."
+    - type: instructions
+      step_description: "Tap the Monthly plan card."
+    - type: validation
+      step_description: "The Monthly $4.99 card is selected with a tick and the Yearly card is no longer selected."
+    - type: instructions
+      step_description: "Tap the close (X) button at the top left."
+    - type: validation
+      step_description: "The Calendar home screen is shown and no App Store purchase sheet appeared."

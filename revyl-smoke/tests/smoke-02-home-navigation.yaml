@@ -1,0 +1,49 @@
+# Covers TC_HOM_002, TC_HOM_003, TC_HOM_008, TC_MON_019
+test:
+  metadata:
+    name: smoke-02-home-navigation
+    platform: ios
+    tags:
+      - smoke
+      - home
+  build:
+    name: cbxios039-calendar ios
+  blocks:
+    - type: module_import
+      module: calendar-onboarding-to-home
+    - type: validation
+      step_description: "The home header shows the title 'Calendar' with a crown, a search and a weather icon, and floating AI and + buttons are visible."
+    - type: instructions
+      step_description: "Tap the Week tab."
+    - type: validation
+      step_description: "The Week view shows a strip of seven days and an hourly time grid."
+    - type: instructions
+      step_description: "Tap the Day tab."
+    - type: validation
+      step_description: "The Day view shows one date with an hourly timeline."
+    - type: instructions
+      step_description: "Tap the Year tab."
+    - type: validation
+      step_description: "The Year view shows mini calendars for the months of the year, starting with January."
+    - type: instructions
+      step_description: "Tap the Month tab, then tap the month and year title above the calendar grid."
+    - type: validation
+      step_description: "A 'Jump to date' dialog shows a selected date, a small month calendar, and Cancel and Go buttons."
+    - type: instructions
+      step_description: "Tap Cancel."
+    - type: instructions
+      step_description: "Tap Agenda in the bottom bar."
+    - type: validation
+      step_description: "The Agenda screen is shown with All, Events and Reminders filters."
+    - type: instructions
+      step_description: "Tap To-do in the bottom bar."
+    - type: validation
+      step_description: "The To-do list screen is shown."
+    - type: instructions
+      step_description: "Tap Settings in the bottom bar."
+    - type: validation
+      step_description: "The Settings screen lists Theme, App language, Accounts and sync, Holidays and Notifications."
+    - type: instructions
+      step_description: "Tap Home in the bottom bar."
+    - type: validation
+      step_description: "The Calendar home screen is shown again in Month view."

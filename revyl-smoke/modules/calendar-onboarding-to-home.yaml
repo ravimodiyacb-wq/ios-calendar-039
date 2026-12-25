@@ -1,0 +1,20 @@
+# Reusable setup: fresh install -> Home (Month view). Used by every smoke test except smoke-01.
+blocks:
+  - type: instructions
+    step_description: "Wait for the Calendar splash screen to finish loading. On the 'Ads keep the app free' screen, tap Continue."
+  - type: if
+    condition: "An iOS alert asking to allow the app to track your activity is visible"
+    then:
+      - type: instructions
+        step_description: "Tap 'Ask App Not to Track' on the iOS tracking alert."
+  - type: instructions
+    step_description: "On the Calendar Features screen, tap Get Started."
+  - type: instructions
+    step_description: "On the Go Premium subscription screen, tap the close (X) button at the top left."
+  - type: if
+    condition: "A 'Choose your default view' dialog is visible"
+    then:
+      - type: instructions
+        step_description: "Tap Later in the 'Choose your default view' dialog."
+  - type: validation
+    step_description: "The Calendar home screen is visible with Month, Week, Day and Year tabs and a bottom bar with Home, Agenda, To-do and Settings."

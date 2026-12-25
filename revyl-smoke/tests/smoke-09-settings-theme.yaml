@@ -1,0 +1,29 @@
+# Covers TC_THM_002, TC_THM_003
+test:
+  metadata:
+    name: smoke-09-settings-theme
+    platform: ios
+    tags:
+      - smoke
+      - settings
+  build:
+    name: cbxios039-calendar ios
+  blocks:
+    - type: module_import
+      module: calendar-onboarding-to-home
+    - type: instructions
+      step_description: "Tap Settings in the bottom bar, then tap Theme."
+    - type: validation
+      step_description: "The Theme screen shows Light, Dark and System options."
+    - type: instructions
+      step_description: "Select Dark."
+    - type: validation
+      step_description: "The app switches to a dark background straight away."
+    - type: instructions
+      step_description: "Go back to Settings and then open Home from the bottom bar."
+    - type: validation
+      step_description: "The Calendar home screen is shown with a dark background."
+    - type: instructions
+      step_description: "Open Settings, tap Theme and select Light."
+    - type: validation
+      step_description: "The app switches to a light background straight away."

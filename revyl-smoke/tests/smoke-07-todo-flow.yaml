@@ -1,0 +1,33 @@
+# Covers TC_TDL_001, TC_TDN_004, TC_TDL_005, TC_TDL_006, TC_TDL_011
+test:
+  metadata:
+    name: smoke-07-todo-flow
+    platform: ios
+    tags:
+      - smoke
+      - todo
+  build:
+    name: cbxios039-calendar ios
+  blocks:
+    - type: module_import
+      module: calendar-onboarding-to-home
+    - type: instructions
+      step_description: "Tap To-do in the bottom bar."
+    - type: validation
+      step_description: "The empty state 'No to-dos yet' is shown with 'Tap + to add your first to-do.'"
+    - type: instructions
+      step_description: "Tap the + button. Type 'Send invoice to client' as the title and 'Check all payment details first' as the subtitle, add a task list item 'Add bank details', and tap Save."
+    - type: validation
+      step_description: "The To-do list shows 'Send invoice to client' with its subtitle, and the header shows 1 Open."
+    - type: instructions
+      step_description: "Tap the checkbox next to 'Send invoice to client'."
+    - type: validation
+      step_description: "A 'To-do completed' message with an Undo button is shown."
+    - type: instructions
+      step_description: "Tap Undo."
+    - type: validation
+      step_description: "'Send invoice to client' is back in the open list with an empty checkbox."
+    - type: instructions
+      step_description: "Swipe left on 'Send invoice to client' and tap Delete."
+    - type: validation
+      step_description: "A 'To-do deleted' message with an Undo button is shown and the to-do is no longer listed."

@@ -1,0 +1,23 @@
+# Covers TC_SRC_002, TC_SRC_009
+test:
+  metadata:
+    name: smoke-08-search
+    platform: ios
+    tags:
+      - smoke
+      - search
+  build:
+    name: cbxios039-calendar ios
+  blocks:
+    - type: module_import
+      module: calendar-onboarding-to-home
+    - type: instructions
+      step_description: "Tap the + button, type 'Dentist appointment' as the title, tap Save, then go back to the home screen."
+    - type: instructions
+      step_description: "Tap the search icon in the header and type 'dentist'."
+    - type: validation
+      step_description: "Search results show 'Dentist appointment' with its date and time."
+    - type: instructions
+      step_description: "Clear the search field and type 'zzqxnomatch'."
+    - type: validation
+      step_description: "The screen shows 'No results for' the typed text and 'Check the spelling or try a different word.'"

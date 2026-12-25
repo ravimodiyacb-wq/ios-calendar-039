@@ -1,0 +1,24 @@
+# Covers TC_WTH_002, TC_WTH_007
+test:
+  metadata:
+    name: smoke-10-weather
+    platform: ios
+    tags:
+      - smoke
+      - weather
+  build:
+    name: cbxios039-calendar ios
+  blocks:
+    - type: manual
+      step_type: set_location
+      step_description: "37.7749,-122.4194"
+    - type: module_import
+      module: calendar-onboarding-to-home
+    - type: instructions
+      step_description: "Tap the weather (cloud) icon in the header."
+    - type: validation
+      step_description: "An iOS alert asks to allow Calendar to use your location, with Allow Once, Allow While Using App and Don't Allow."
+    - type: instructions
+      step_description: "Tap 'Allow While Using App'."
+    - type: validation
+      step_description: "The Weather screen shows a place name, the current temperature and condition, an hourly forecast, and a 'Next 7 days' list."

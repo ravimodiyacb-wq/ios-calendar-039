@@ -1,0 +1,39 @@
+# Covers TC_SPL_001, TC_ATT_002, TC_ATT_004, TC_FEA_002, TC_SUB_001, TC_SUB_020, TC_DVD_001, TC_DVD_005, TC_SPL_003
+test:
+  metadata:
+    name: smoke-01-onboarding
+    platform: ios
+    tags:
+      - smoke
+      - onboarding
+  build:
+    name: cbxios039-calendar ios
+  blocks:
+    - type: validation
+      step_description: "The 'Ads keep the app free' screen is visible with the cards 'IF YOU ALLOW', 'IF YOU DON'T' and 'EITHER WAY' and a Continue button."
+    - type: instructions
+      step_description: "Tap Continue."
+    - type: validation
+      step_description: "An iOS alert asks whether to allow the app to track activity, with 'Ask App Not to Track' and 'Allow' buttons."
+    - type: instructions
+      step_description: "Tap 'Ask App Not to Track'."
+    - type: validation
+      step_description: "The 'Calendar Features' screen lists features such as Month/Week/Day Views, To-do list and Holiday calendar, with a Get Started button."
+    - type: instructions
+      step_description: "Tap Get Started."
+    - type: validation
+      step_description: "The subscription screen shows 'Go Premium!', a Yearly plan at $39.99 with a '3-day free trial' badge selected, a Monthly plan at $4.99, a Continue button, Restore, and Terms of use and Privacy policy links."
+    - type: instructions
+      step_description: "Tap the close (X) button at the top left of the subscription screen."
+    - type: validation
+      step_description: "A 'Choose your default view' dialog is shown over the home screen with Month, Week, Day and Year options, Month selected, and Later and Set view buttons."
+    - type: instructions
+      step_description: "Tap Later."
+    - type: validation
+      step_description: "The Calendar home screen shows the Month view of the current month with today highlighted."
+    - type: manual
+      step_type: kill_app
+    - type: manual
+      step_type: open_app
+    - type: validation
+      step_description: "After the splash screen, the Calendar home screen opens directly; the ads screen, features screen, subscription screen and default view dialog are not shown again."
